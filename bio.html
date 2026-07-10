@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio | Nicholas Johnson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12213F;
+    --navy-2:#1B2E52;
+    --cream:#FAF7F1;
+    --panel:#F2EDE4;
+    --rust:#D9612E;
+    --rust-dark:#B94F22;
+    --ink:#1A1A22;
+    --ink-soft:#4A4E5A;
+    --line:#E4DFD3;
+    --white:#FFFFFF;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; color:var(--navy); letter-spacing:-0.01em;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-radius:3px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--navy); color:var(--white); }
+  .btn-primary:hover{ background:var(--navy-2); transform:translateY(-1px); }
+  .btn-outline{ background:transparent; color:var(--navy); border-color:var(--navy); }
+  .btn-outline:hover{ background:var(--navy); color:var(--white); }
+  .btn-white{ background:var(--white); color:var(--navy); }
+  .btn-white:hover{ background:var(--panel); }
+  .link-arrow{ color:var(--navy); font-weight:600; font-size:14.5px; display:inline-flex; align-items:center; gap:6px; }
+  .link-arrow svg{ transition:transform .2s ease; }
+  .link-arrow:hover svg{ transform:translateX(4px); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust); outline-offset:3px;
+  }
+
+  .eyebrow{
+    color:var(--rust);
+    font-family:var(--body);
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:block;
+  }
+
+  header{
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:50;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+    padding:0 40px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo img{
+    height:100%;
+    max-height:48px;
+    width:auto;
+    display:block;
+  }
+  .nav-links{ display:flex; gap:38px; align-items:center; }
+  .nav-links a{
+    font-size:13.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding:4px 0;
+  }
+  .nav-links a:hover{ color:var(--rust); }
+  .nav-links a.active{ color:var(--rust); }
+  .nav-links a.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--rust);
+  }
+
+  .hero-rule{ width:56px; height:3px; background:var(--rust); margin-bottom:28px; }
+
+  /* Bio hero */
+  .bio-hero{
+    display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  }
+  .bio-hero-copy{
+    display:flex; flex-direction:column; justify-content:center;
+    padding:90px 64px 90px 40px;
+    max-width:640px;
+  }
+  .bio-hero-copy h1{
+    font-size:clamp(30px, 5vw, 48px); line-height:1.12; margin-bottom:20px; font-weight:600;
+  }
+  .bio-hero-copy p{
+    font-size:17px; color:var(--ink-soft); margin-bottom:16px; max-width:480px;
+  }
+  .bio-hero-actions{ display:flex; gap:14px; margin-top:14px; flex-wrap:wrap; }
+  .bio-hero-image{
+    position:relative; overflow:hidden;
+    background:linear-gradient(160deg,#dfe3e8,#c8ced6);
+    height:600px;
+    align-self:center;
+    margin:40px 40px 40px 0;
+    border-radius:4px;
+  }
+  .bio-hero-image img{ width:100%; height:100%; object-fit:cover; }
+
+  /* At a glance strip */
+  .glance-section{ padding:48px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--white); }
+  .glance-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+  .glance-item{ padding:0 12px; }
+  .glance-item .num{
+    font-family:var(--display); color:var(--rust); font-size:15px; font-weight:600;
+    letter-spacing:0.04em; display:block; margin-bottom:6px;
+  }
+  .glance-item p{ font-size:13.5px; color:var(--ink-soft); line-height:1.5; }
+
+  /* Stories */
+  .stories-section{ padding:100px 0; }
+  .stories-head{ max-width:680px; margin:0 auto 64px; text-align:center; }
+  .stories-head h2{ font-size:clamp(26px,4vw,38px); margin-bottom:16px; }
+  .stories-head p{ font-size:16px; color:var(--ink-soft); }
+  .stories-head .hero-rule{ margin:0 auto 24px; }
+
+  .story-block{
+    display:grid; grid-template-columns:64px 1fr; gap:28px;
+    padding:44px 0; border-top:1px solid var(--line);
+  }
+  .story-block:first-child{ border-top:none; padding-top:0; }
+  .story-icon{
+    width:56px; height:56px; border-radius:50%;
+    background:var(--panel);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .story-icon svg{ width:26px; height:26px; }
+  .story-copy .eyebrow{ margin-bottom:8px; }
+  .story-copy h3{ font-size:21px; margin-bottom:14px; line-height:1.3; }
+  .story-copy p{ font-size:15.5px; color:var(--ink-soft); margin-bottom:14px; max-width:680px; line-height:1.7; }
+  .story-copy p:last-child{ margin-bottom:0; }
+
+  /* Pull quote band */
+  .pullquote{ background:var(--navy); padding:90px 0; }
+  .pullquote .wrap{ max-width:820px; text-align:center; }
+  .pullquote blockquote{
+    font-family:var(--display); font-weight:500; font-style:italic;
+    color:var(--white); font-size:clamp(22px,3.4vw,32px); line-height:1.4;
+    margin-bottom:26px;
+  }
+  .pullquote cite{
+    color:var(--rust); font-style:normal; font-weight:600; font-size:14px;
+    letter-spacing:0.06em; text-transform:uppercase;
+  }
+
+  /* Philosophy */
+  .philosophy-section{ padding:100px 0; background:var(--panel); }
+  .philosophy-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .philosophy-item{
+    background:var(--white); border:1px solid var(--line); border-radius:6px;
+    padding:32px 26px;
+  }
+  .philosophy-icon{
+    width:48px; height:48px; border-radius:50%;
+    background:var(--panel);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .philosophy-icon svg{ width:22px; height:22px; }
+  .philosophy-item h3{ font-size:17px; margin-bottom:10px; }
+  .philosophy-item p{ font-size:14px; color:var(--ink-soft); line-height:1.6; }
+  .philosophy-head{ max-width:640px; margin:0 auto 56px; text-align:center; }
+  .philosophy-head h2{ font-size:clamp(26px,4vw,38px); margin-bottom:16px; }
+  .philosophy-head p{ font-size:16px; color:var(--ink-soft); }
+  .philosophy-head .hero-rule{ margin:0 auto 24px; }
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(180deg,#F6E9DC,#F1E2D0);
+    padding:70px 0; text-align:center;
+  }
+  .cta-band h2{ font-size:clamp(24px, 3.2vw, 32px); margin-bottom:30px; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  footer{ background:var(--navy); padding:26px 0; }
+  footer .wrap{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  footer, footer a{ color:#AEB4C4; font-size:13.5px; }
+  footer a:hover{ color:var(--white); }
+  .footer-links{ display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .footer-links span{ opacity:0.4; }
+
+  @media (max-width: 980px){
+    .nav{ height:auto; padding:16px 24px; flex-wrap:wrap; row-gap:14px; }
+    .logo{ order:1; }
+    .nav-cta{ order:2; }
+    .nav-links{
+      order:3; flex-basis:100%;
+      display:flex; flex-wrap:wrap; justify-content:center;
+      gap:10px 28px;
+      padding-top:14px; border-top:1px solid var(--line);
+    }
+    .bio-hero{ grid-template-columns:1fr; }
+    .bio-hero-image{ order:-1; height:420px; margin:24px; }
+    .bio-hero-copy{ padding:44px 24px 56px; max-width:none; }
+    .glance-grid{ grid-template-columns:1fr 1fr; gap:32px 24px; }
+    .story-block{ grid-template-columns:1fr; gap:16px; }
+    .philosophy-grid{ grid-template-columns:1fr 1fr; }
+
+    .wrap{ padding:0 24px; }
+    footer .wrap{ flex-direction:column; text-align:center; }
+  }
+  @media (max-width:560px){
+    .nav-cta{ font-size:11.5px; padding:11px 16px; }
+    .nav-links{ flex-direction:column; align-items:center; gap:0; }
+    .nav-links a{ padding:10px 0; width:100%; text-align:center; border-bottom:1px solid var(--line); }
+    .nav-links a:last-child{ border-bottom:none; }
+    .bio-hero-copy{ padding:36px 20px 48px; }
+    .bio-hero-image{ height:340px; margin:16px; }
+    .bio-hero-actions{ flex-direction:column; align-items:stretch; }
+    .bio-hero-actions .btn{ width:100%; }
+    .glance-section{ padding:36px 0; }
+    .glance-grid{ grid-template-columns:1fr 1fr; gap:28px 16px; }
+    .stories-section{ padding:64px 0; }
+    .story-block{ padding:32px 0; }
+    .pullquote{ padding:60px 0; }
+    .philosophy-section{ padding:64px 0; }
+    .philosophy-grid{ grid-template-columns:1fr; }
+    .cta-band{ padding:56px 0; }
+    .cta-actions{ flex-direction:column; align-items:stretch; }
+    .cta-actions .btn{ width:100%; }
+    .footer-links{ justify-content:center; }
+  }
+  @media (max-width:380px){
+    .wrap{ padding:0 18px; }
+    .nav{ padding:14px 18px; }
+    .glance-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="images/logo-corner.png" alt="Nicholas Johnson"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="decision-intelligence.html">The Book</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="bio.html" class="active">Bio</a>
+      <a href="resources.html">Resources</a>
+      <a href="media.html">Media</a>
+    </nav>
+    <a href="contact.html" class="btn btn-primary nav-cta">Contact Nicholas</a>
+  </div>
+</header>
+
+<section class="bio-hero">
+  <div class="bio-hero-copy">
+    <div class="hero-rule"></div>
+    <h1>A career built on how people actually decide.</h1>
+    <p>Nicholas Johnson is an author, speaker, and operations leader whose work sits at the intersection of data, psychology, and organizational behavior. His path has taken him through sales, education, data analytics, and executive operations, and every stop has sharpened the same core question: what actually moves someone from evidence to action?</p>
+    <p>He is the author of Decision Intelligence, and his work today centers on helping organizations turn data, AI, and operational insight into decisions people actually act on.</p>
+    <div class="bio-hero-actions">
+      <a href="book.html" class="btn btn-primary">Explore the Book</a>
+      <a href="contact.html" class="btn btn-outline">Contact Nicholas</a>
+    </div>
+  </div>
+  <div class="bio-hero-image">
+    <img src="images/headshot-casual.png" alt="Portrait of Nicholas Johnson">
+  </div>
+</section>
+
+<section class="glance-section">
+  <div class="wrap glance-grid">
+    <div class="glance-item">
+      <span class="num">Leading People to a Decision</span>
+      <p>Closing the gap between information and action</p>
+    </div>
+    <div class="glance-item">
+      <span class="num">Speaking Their Language</span>
+      <p>Presenting the same idea a dozen different ways</p>
+    </div>
+    <div class="glance-item">
+      <span class="num">Giving a Voice to Evidence</span>
+      <p>Why good data doesn't speak for itself</p>
+    </div>
+    <div class="glance-item">
+      <span class="num">Turning Insight Into Action</span>
+      <p>Turning insight into action, and building decisions that stick</p>
+    </div>
+  </div>
+</section>
+
+<section class="stories-section" id="stories">
+  <div class="wrap">
+    <div class="stories-head">
+      <div class="hero-rule"></div>
+      <h2>Stories behind the ideas</h2>
+      <p>Decision Intelligence isn't a theory Nicholas studied from the outside. It's a pattern he's practiced from several different seats: from the sales floor to the executive suite.</p>
+    </div>
+
+    <div class="story-block">
+      <div class="story-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><path d="M3 12l2-6h14l2 6M5 12v6M19 12v6M5 18h14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">On Leading People to a Decision</span>
+        <h3>What sales taught him about closing the gap between information and action</h3>
+        <p>Nicholas's first real education in decision-making happened on a car dealership floor, not in a classroom. Customers rarely walked in short on information. They walked in overloaded with it, weighing comparisons, reviews, and a dozen competing opinions, and still unable to commit.</p>
+        <p>The job wasn't to hand over more facts. It was to understand exactly where someone was stuck and guide them, deliberately, from information to a confident decision. That skill, reading where a person actually is in their thinking and closing the gap from there, sits at the center of everything Nicholas does today.</p>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13h8M8 17h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">On Meeting People Where They Are</span>
+        <h3>What teaching taught him about presenting the same idea a dozen different ways</h3>
+        <p>Later, as a high school teacher, Nicholas relearned that lesson from the front of a classroom. The same concept that clicked instantly for one student left another completely lost, not because the idea was too hard, but because it hadn't been presented in a way that met them where they were.</p>
+        <p>Good teaching meant having several ways to explain the same idea, and the judgment to know which one a given person needed. That's exactly the skill executives need with data. The same analysis has to land differently with a CFO, a frontline manager, and a board member, and the leaders who get this right are the ones whose decisions actually stick.</p>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9h18M8 4v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">On Data and Operations</span>
+        <h3>Why good data doesn't speak for itself</h3>
+        <p>As a consultant supporting operations across several federal agencies, Nicholas watched the sales-floor and classroom lessons converge at institutional scale. Agencies with rigorous data and capable analysts still made calls that seemed to overlook what the numbers were saying.</p>
+        <p>The problem was never the data. It was that no one had built a system for presenting that analysis in a way specific audiences could act on, in a repeatable way to move evidence through the layers of stakeholders, incentives, and competing priorities every real organization runs on. That gap between having good data and knowing how to present it became the core question behind Decision Intelligence.</p>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.3l2.6 2.9M16.2 7.3l-2.6 2.9M7.8 16.7l2.6-2.9M16.2 16.7l-2.6-2.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">On Building Decisions That Stick</span>
+        <h3>What years of executive operations taught him about turning insight into action</h3>
+        <p>Across years of executive operations work, both as a consultant and in his current role, Nicholas has watched the sales-floor instinct, the classroom's range of explanations, and the operations room's systems thinking come together into a single discipline: building the frameworks that carry a decision from insight to action, and make it stick once it's made.</p>
+        <p>That same discipline is now being tested against a new variable. As AI makes evidence and analysis more accessible to everyone, it doesn't shrink the importance of the human side of a decision. It raises it. When the analysis itself is no longer the differentiator, reading a room, meeting a stakeholder where they are, and navigating the politics that determine whether evidence gets used become the entire game. Figuring out where AI genuinely helps, and where it just produces a faster, more confident-sounding version of the same old problem, is one more application of a skill Nicholas has been building his entire career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pullquote">
+  <div class="wrap">
+    <blockquote>"Every job I've had was really the same job:</br>helping smart people see that the hardest part of a decision was never the evidence.</br>It was what they did with it."</blockquote>
+  </div>
+</section>
+
+<section class="philosophy-section">
+  <div class="wrap">
+    <div class="philosophy-head">
+      <div class="hero-rule"></div>
+      <h2>The ideas at the center of his work</h2>
+      <p>Three principles, drawn from years of experience,</br>that now anchor Decision Intelligence.</p>
+    </div>
+    <div class="philosophy-grid">
+      <div class="philosophy-item">
+        <div class="philosophy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.2 1-4.2 2.5-5.4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>The room has an opinion</h3>
+        <p>Authority, history, identity, coalitions, and timing shape a decision as much as the evidence does. Ignore them, and even the strongest analysis can lose the room.</p>
+      </div>
+      <div class="philosophy-item">
+        <div class="philosophy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9h18M8 4v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>The room is won before the room</h3>
+        <p>The formal presentation rarely changes a mind. The one-on-one conversations beforehand, the coalition-building work that meets each stakeholder where they are, decide how the room will receive the evidence long before anyone presents it.</p>
+      </div>
+      <div class="philosophy-item">
+        <div class="philosophy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#12213F" stroke-width="1.6"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.3l2.6 2.9M16.2 7.3l-2.6 2.9M7.8 16.7l2.6-2.9M16.2 16.7l-2.6-2.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Judgment is the scarce skill</h3>
+        <p>As evidence and analysis become easier to produce, the advantage shifts to the people who know what to do with them, and how to bring others along.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Better decisions start with better thinking.</h2>
+    <div class="cta-actions">
+      <a href="book.html" class="btn btn-primary">Join the Book Waitlist</a>
+      <a href="speaking.html" class="btn btn-outline">Invite Nicholas to Speak</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Nicholas Johnson. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="mailto:nick@thenicholasjohnson.com">nick@thenicholasjohnson.com</a>
+      <span>|</span>
+      <a href="https://www.linkedin.com/in/ncjohnson315">LinkedIn</a>
+      <span>|</span>
+      <a href="https://www.atavizconsulting.com">ataviz</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

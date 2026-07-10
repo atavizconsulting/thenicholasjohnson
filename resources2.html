@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources | Nicholas Johnson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12213F;
+    --navy-2:#1B2E52;
+    --cream:#FAF7F1;
+    --panel:#F2EDE4;
+    --rust:#D9612E;
+    --rust-dark:#B94F22;
+    --ink:#1A1A22;
+    --ink-soft:#4A4E5A;
+    --line:#E4DFD3;
+    --white:#FFFFFF;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; color:var(--navy); letter-spacing:-0.01em;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-radius:3px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--navy); color:var(--white); }
+  .btn-primary:hover{ background:var(--navy-2); transform:translateY(-1px); }
+  .btn-outline{ background:transparent; color:var(--navy); border-color:var(--navy); }
+  .btn-outline:hover{ background:var(--navy); color:var(--white); }
+  .btn-white{ background:var(--white); color:var(--navy); }
+  .btn-white:hover{ background:var(--panel); }
+  .btn-sm{ padding:10px 18px; font-size:11.5px; }
+  .link-arrow{ color:var(--navy); font-weight:600; font-size:14.5px; display:inline-flex; align-items:center; gap:6px; }
+  .link-arrow svg{ transition:transform .2s ease; }
+  .link-arrow:hover svg{ transform:translateX(4px); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust); outline-offset:3px;
+  }
+
+  .eyebrow{
+    color:var(--rust);
+    font-family:var(--body);
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:block;
+  }
+
+  header{
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:50;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+    padding:0 40px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo img{
+    height:100%;
+    max-height:48px;
+    width:auto;
+    display:block;
+  }
+  .nav-links{ display:flex; gap:38px; align-items:center; }
+  .nav-links a{
+    font-size:13.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding:4px 0;
+  }
+  .nav-links a:hover{ color:var(--rust); }
+  .nav-links a.active{ color:var(--rust); }
+  .nav-links a.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--rust);
+  }
+
+  .hero-rule{ width:56px; height:3px; background:var(--rust); margin-bottom:28px; }
+
+  /* Resources hero */
+  .res-hero{ padding:90px 0 70px; text-align:center; }
+  .res-hero .wrap{ max-width:720px; }
+  .res-hero .hero-rule{ margin:0 auto 24px; }
+  .res-hero h1{ font-size:clamp(30px, 5vw, 48px); line-height:1.15; margin-bottom:20px; }
+  .res-hero p{ font-size:17px; color:var(--ink-soft); }
+
+  /* Section shells */
+  .section-head{ max-width:680px; margin:0 auto 52px; text-align:center; }
+  .section-head h2{ font-size:clamp(26px,4vw,36px); margin-bottom:14px; }
+  .section-head p{ font-size:15.5px; color:var(--ink-soft); }
+  .section-head .eyebrow{ text-align:center; }
+
+  /* Downloadable guides */
+  .guides-section{ padding:90px 0; border-top:1px solid var(--line); }
+  .guides-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .guide-item{
+    background:var(--white); border:1px solid var(--line); border-radius:6px;
+    padding:32px 28px; display:flex; flex-direction:column; gap:14px;
+  }
+  .guide-icon{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--panel);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .guide-icon svg{ width:24px; height:24px; }
+  .guide-item .eyebrow{ margin-bottom:0; }
+  .guide-item h3{ font-size:17.5px; margin-top:2px; }
+  .guide-item p{ font-size:14px; color:var(--ink-soft); line-height:1.55; flex-grow:1; }
+  .guide-item .btn{ align-self:flex-start; margin-top:4px; }
+
+  /* Glossary */
+  .glossary-section{ padding:90px 0; background:var(--panel); }
+  .glossary-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .glossary-item{
+    background:var(--white); border:1px solid var(--line); border-radius:6px;
+    padding:26px 28px;
+  }
+  .glossary-item h3{ font-size:16.5px; margin-bottom:8px; }
+  .glossary-item p{ font-size:14px; color:var(--ink-soft); line-height:1.6; }
+
+  /* Newsletter */
+  .news-section{ padding:90px 0; }
+  .news-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+  .news-copy .eyebrow{ margin-bottom:10px; }
+  .news-copy h2{ font-size:clamp(26px,3.6vw,34px); margin-bottom:16px; }
+  .news-copy p{ font-size:15.5px; color:var(--ink-soft); margin-bottom:26px; max-width:440px; }
+  .news-signup{
+  background:var(--navy); border-radius:8px; padding:20px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  }
+  .news-signup p{ color:#C6CBDA; font-size:13px; margin:0; }
+
+  .issue-list-label{
+    font-family:var(--body); font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    font-size:12.5px; color:var(--ink-soft); margin-bottom:18px; display:block;
+  }
+  .issue-list{ display:flex; flex-direction:column; gap:0; }
+  .issue-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+    padding:18px 0; border-top:1px solid var(--line);
+  }
+  .issue-row:first-child{ border-top:none; }
+  .issue-title{ font-size:15px; font-weight:600; color:var(--ink); }
+  .issue-teaser{ font-size:13.5px; color:var(--ink-soft); margin-top:4px; }
+  .issue-row a{ flex-shrink:0; }
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(180deg,#F6E9DC,#F1E2D0);
+    padding:70px 0; text-align:center;
+  }
+  .cta-band h2{ font-size:clamp(24px, 3.2vw, 32px); margin-bottom:30px; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  footer{ background:var(--navy); padding:26px 0; }
+  footer .wrap{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  footer, footer a{ color:#AEB4C4; font-size:13.5px; }
+  footer a:hover{ color:var(--white); }
+  .footer-links{ display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .footer-links span{ opacity:0.4; }
+
+  @media (max-width: 980px){
+    .nav{ height:auto; padding:16px 24px; flex-wrap:wrap; row-gap:14px; }
+    .logo{ order:1; }
+    .nav-cta{ order:2; }
+    .nav-links{
+      order:3; flex-basis:100%;
+      display:flex; flex-wrap:wrap; justify-content:center;
+      gap:10px 28px;
+      padding-top:14px; border-top:1px solid var(--line);
+    }
+    .guides-grid{ grid-template-columns:1fr 1fr; }
+    .glossary-grid{ grid-template-columns:1fr; }
+    .news-grid{ grid-template-columns:1fr; gap:44px; }
+    .issue-row{ flex-direction:column; align-items:flex-start; gap:6px; }
+
+    .wrap{ padding:0 24px; }
+    footer .wrap{ flex-direction:column; text-align:center; }
+  }
+  @media (max-width:560px){
+    .nav-cta{ font-size:11.5px; padding:11px 16px; }
+    .nav-links{ flex-direction:column; align-items:center; gap:0; }
+    .nav-links a{ padding:10px 0; width:100%; text-align:center; border-bottom:1px solid var(--line); }
+    .nav-links a:last-child{ border-bottom:none; }
+    .res-hero{ padding:56px 0 44px; }
+    .guides-section{ padding:60px 0; }
+    .guides-grid{ grid-template-columns:1fr; }
+    .glossary-section{ padding:60px 0; }
+    .news-section{ padding:60px 0; }
+    .news-signup-row{ flex-direction:column; }
+    .news-signup .btn{ width:100%; }
+    .cta-band{ padding:56px 0; }
+    .cta-actions{ flex-direction:column; align-items:stretch; }
+    .cta-actions .btn{ width:100%; }
+    .footer-links{ justify-content:center; }
+  }
+  @media (max-width:380px){
+    .wrap{ padding:0 18px; }
+    .nav{ padding:14px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="images/logo-corner.png" alt="Nicholas Johnson"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="dec">The Book</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="bio.html">Bio</a>
+      <a href="resources.html" class="active">Resources</a>
+      <a href="media.html">Media</a>
+    </nav>
+    <a href="contact.html" class="btn btn-primary nav-cta">Contact Nicholas</a>
+  </div>
+</header>
+
+<section class="res-hero">
+  <div class="wrap">
+    <div class="hero-rule"></div>
+    <h1>Practical tools</br>for better decisions.</h1>
+    <p>Guides, a shared vocabulary, and a newsletter on data, AI, and decision-making, free to use, whether or not you've read the book.</p>
+  </div>
+</section>
+
+<section class="guides-section" id="guides">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Guides</span>
+      <h2>Frameworks and guides</h2>
+    </div>
+    <div class="guides-grid">
+      <div class="guide-item">
+        <div class="guide-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M12 3v18M6 7l-4 6a4 4 0 008 0l-4-6zm12 0l-4 6a4 4 0 008 0l-4-6zM3 7h18M8 21h8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="eyebrow">Decision Intelligence</span>
+        <h3>The CLEAR Decision Model</h3>
+        <p>A one-page reference guide to the five-step framework at the center of Decision Intelligence: Context, Leverage, Evidence, Alignment, Resolution.</p>
+        <a href="downloads/clear-decision-model.pdf" class="btn btn-outline btn-sm">Download PDF</a>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.3l2.6 2.9M16.2 7.3l-2.6 2.9M7.8 16.7l2.6-2.9M16.2 16.7l-2.6-2.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="eyebrow">AI and Organizational Behavior</span>
+        <h3>Prompt Engineering Guide</h3>
+        <p>A practical guide to writing prompts that surface sharper analysis and better-framed evidence, built for leaders, not engineers.</p>
+        <a href="downloads/prompt-engineering-guide.pdf" class="btn btn-outline btn-sm">Download PDF</a>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="eyebrow">AI and Organizational Behavior</span>
+        <h3>AI Readiness Checklist for Leadership Teams</h3>
+        <p>A short self-assessment for identifying where AI genuinely improves your team's decisions, and where it just speeds up the same old problem.</p>
+        <a href="downloads/ai-readiness-checklist.pdf" class="btn btn-outline btn-sm">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="glossary-section" id="glossary">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Glossary</span>
+      <h2>A shared vocabulary</br>for decision intelligence</h2>
+      <p>Terms from the book, and from the broader world of AI</br>and decision-making, defined in plain language.</p>
+    </div>
+    <div class="glossary-grid">
+      <div class="glossary-item">
+        <h3>Decision Intelligence</h3>
+        <p>The discipline of thinking clearly about how decisions actually get made in organizations, and building the systems that help good evidence turn into good outcomes.</p>
+      </div>
+      <div class="glossary-item">
+        <h3>The CLEAR Decision Model</h3>
+        <p>A five-step framework, Context, Leverage, Evidence, Alignment, Resolution, for preparing, presenting, and closing the loop on any consequential decision.</p>
+      </div>
+      <div class="glossary-item">
+        <h3>The AI Judgment Gap</h3>
+        <p>The widening distance between how easy AI has made it to produce evidence and how hard it still is to know what to do with it. As evidence gets cheaper, judgment gets more valuable, not less.</p>
+      </div>
+      <div class="glossary-item">
+        <h3>Automation Bias</h3>
+        <p>The tendency to over-trust a recommendation simply because it came from a model or algorithm, even when a person would ask harder questions of a human making the same claim.</p>
+      </div>
+      <div class="glossary-item">
+        <h3>Human-in-the-Loop</h3>
+        <p>An approach to AI systems that keeps a person actively reviewing and approving key outputs, rather than letting the system act on its own, especially for high-stakes decisions.</p>
+      </div>
+      <div class="glossary-item">
+        <h3>Prompt Engineering</h3>
+        <p>The practice of crafting clear, well-structured instructions for an AI system so it returns sharper, more useful, and more decision-ready output.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news-section" id="newsletter">
+  <div class="wrap news-grid">
+    <div class="news-copy">
+      <span class="eyebrow">Newsletter</span>
+      <h2>Decoded: Where Strategy Meets Story</h2>
+      <p>Biweekly insights on data, AI, and the decisions that shape how organizations move, delivered straight to your inbox.</p>
+      <div class="news-signup">
+        <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7079175921051521024" class="btn btn-white" target="_blank" rel="noopener">Subscribe on LinkedIn</a>
+        <p>Read and subscribe directly on LinkedIn,</br>no spam, unsubscribe anytime.</p>
+      </div>
+    </div>
+    <div>
+      <span class="issue-list-label">Most Popular</span>
+      <div class="issue-list">
+        <div class="issue-row">
+          <div>
+            <div class="issue-title">Why Your Best Analyst Keeps Losing the Room</div>
+            <div class="issue-teaser">The evidence was right. The room still said no. Here's why.</div>
+          </div>
+          <a href="#" class="link-arrow">Read</a>
+        </div>
+        <div class="issue-row">
+          <div>
+            <div class="issue-title">AI Didn't Make Your Decisions Easier</div>
+            <div class="issue-teaser">It made the evidence cheaper, and the judgment more valuable.</div>
+          </div>
+          <a href="#" class="link-arrow">Read</a>
+        </div>
+        <div class="issue-row">
+          <div>
+            <div class="issue-title">The Meeting Was Already Decided</div>
+            <div class="issue-teaser">What was actually happening before you walked into that room.</div>
+          </div>
+          <a href="#" class="link-arrow">Read</a>
+        </div>
+        <div class="issue-row">
+          <div>
+            <div class="issue-title">One Sentence, Thirty Seconds</div>
+            <div class="issue-teaser">A simple test for whether your evidence is ready to present.</div>
+          </div>
+          <a href="#" class="link-arrow">Read</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Better decisions start with better thinking.</h2>
+    <div class="cta-actions">
+      <a href="book.html" class="btn btn-primary">Join the Book Waitlist</a>
+      <a href="speaking.html" class="btn btn-outline">Invite Nicholas to Speak</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Nicholas Johnson. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="mailto:nick@thenicholasjohnson.com">nick@thenicholasjohnson.com</a>
+      <span>|</span>
+      <a href="https://www.linkedin.com/in/ncjohnson315">LinkedIn</a>
+      <span>|</span>
+      <a href="https://www.atavizconsulting.com">ataviz</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

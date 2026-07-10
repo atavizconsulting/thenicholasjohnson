@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media | Nicholas Johnson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12213F;
+    --navy-2:#1B2E52;
+    --cream:#FAF7F1;
+    --panel:#F2EDE4;
+    --rust:#D9612E;
+    --rust-dark:#B94F22;
+    --ink:#1A1A22;
+    --ink-soft:#4A4E5A;
+    --line:#E4DFD3;
+    --white:#FFFFFF;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+  h1,h2,h3{font-family:var(--display); font-weight:600; color:var(--navy); letter-spacing:-0.01em;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-radius:3px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--navy); color:var(--white); }
+  .btn-primary:hover{ background:var(--navy-2); transform:translateY(-1px); }
+  .btn-outline{ background:transparent; color:var(--navy); border-color:var(--navy); }
+  .btn-outline:hover{ background:var(--navy); color:var(--white); }
+  .btn-white{ background:var(--white); color:var(--navy); }
+  .btn-white:hover{ background:var(--panel); }
+  .link-arrow{ color:var(--navy); font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:5px; }
+  .link-arrow svg{ transition:transform .2s ease; width:13px; height:13px; flex-shrink:0; }
+  .link-arrow:hover svg{ transform:translateX(4px); }
+  .link-arrow:hover{ color:var(--rust); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust); outline-offset:3px;
+  }
+
+  .eyebrow{
+    color:var(--rust);
+    font-family:var(--body);
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:block;
+  }
+
+  header{
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:50;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+    padding:0 40px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo img{
+    height:100%;
+    max-height:48px;
+    width:auto;
+    display:block;
+  }
+  .nav-links{ display:flex; gap:38px; align-items:center; }
+  .nav-links a{
+    font-size:13.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding:4px 0;
+  }
+  .nav-links a:hover{ color:var(--rust); }
+  .nav-links a.active{ color:var(--rust); }
+  .nav-links a.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--rust);
+  }
+
+  .hero-rule{ width:56px; height:3px; background:var(--rust); margin-bottom:28px; }
+
+  /* Media hero */
+  .media-hero{ padding:90px 0 60px; text-align:center; }
+  .media-hero .wrap{ max-width:720px; }
+  .media-hero .hero-rule{ margin:0 auto 24px; }
+  .media-hero h1{ font-size:clamp(30px, 5vw, 48px); line-height:1.15; margin-bottom:20px; }
+  .media-hero p{ font-size:17px; color:var(--ink-soft); }
+
+  /* Media matrix */
+  .media-section{ padding:20px 0 100px; }
+  .media-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+  }
+  .media-card{
+    background:var(--white); border:1px solid var(--line); border-radius:8px;
+    padding:30px 28px; display:flex; flex-direction:column;
+  }
+  .media-icon{
+    width:44px; height:44px; border-radius:50%;
+    background:var(--panel);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .media-icon svg{ width:20px; height:20px; }
+  .media-meta{
+    display:flex; align-items:center; gap:9px; margin-bottom:10px; flex-wrap:wrap;
+  }
+  .media-tag{
+    font-family:var(--body); font-weight:700; font-size:10.5px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--rust);
+  }
+  .media-date{ font-size:12px; color:var(--ink-soft); }
+  .media-dot{ width:3px; height:3px; border-radius:50%; background:var(--line); flex-shrink:0; }
+  .media-card h3{ font-size:16.5px; margin-bottom:10px; line-height:1.3; }
+  .media-card p{ font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:16px; flex-grow:1; }
+  .media-links{ display:flex; flex-direction:column; gap:8px; }
+
+  .media-empty{
+    text-align:center; padding:50px 24px; color:var(--ink-soft); font-size:14px;
+    border:1px dashed var(--line); border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(180deg,#F6E9DC,#F1E2D0);
+    padding:70px 0; text-align:center;
+  }
+  .cta-band h2{ font-size:clamp(24px, 3.2vw, 32px); margin-bottom:30px; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  footer{ background:var(--navy); padding:26px 0; }
+  footer .wrap{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  footer, footer a{ color:#AEB4C4; font-size:13.5px; }
+  footer a:hover{ color:var(--white); }
+  .footer-links{ display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .footer-links span{ opacity:0.4; }
+
+  @media (max-width: 980px){
+    .nav{ height:auto; padding:16px 24px; flex-wrap:wrap; row-gap:14px; }
+    .logo{ order:1; }
+    .nav-cta{ order:2; }
+    .nav-links{
+      order:3; flex-basis:100%;
+      display:flex; flex-wrap:wrap; justify-content:center;
+      gap:10px 28px;
+      padding-top:14px; border-top:1px solid var(--line);
+    }
+    .media-grid{ grid-template-columns:1fr 1fr; }
+    .wrap{ padding:0 24px; }
+    footer .wrap{ flex-direction:column; text-align:center; }
+  }
+  @media (max-width:560px){
+    .nav-cta{ font-size:11.5px; padding:11px 16px; }
+    .nav-links{ flex-direction:column; align-items:center; gap:0; }
+    .nav-links a{ padding:10px 0; width:100%; text-align:center; border-bottom:1px solid var(--line); }
+    .nav-links a:last-child{ border-bottom:none; }
+    .media-hero{ padding:56px 0 40px; }
+    .media-section{ padding:10px 0 64px; }
+    .media-grid{ grid-template-columns:1fr; }
+    .cta-band{ padding:56px 0; }
+    .cta-actions{ flex-direction:column; align-items:stretch; }
+    .cta-actions .btn{ width:100%; }
+    .footer-links{ justify-content:center; }
+  }
+  @media (max-width:380px){
+    .wrap{ padding:0 18px; }
+    .nav{ padding:14px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="images/logo-corner.png" alt="Nicholas Johnson"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="decision-intelligence.html">The Book</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="bio.html">Bio</a>
+      <a href="resources.html">Resources</a>
+      <a href="media.html" class="active">Media</a>
+    </nav>
+    <a href="contact.html" class="btn btn-primary nav-cta">Contact Nicholas</a>
+  </div>
+</header>
+
+<section class="media-hero">
+  <div class="wrap">
+    <div class="hero-rule"></div>
+    <h1>Media &amp; recognition</h1>
+    <p>Podcasts, talks, articles, and recognitions,</br>spanning data, AI, and decision-making.</p>
+  </div>
+</section>
+
+<section class="media-section">
+  <div class="wrap">
+    <div class="media-grid">
+      
+      <!--
+        ICON LIBRARY — one icon per category. Copy the <svg>...</svg> for the
+        category you need into a new .media-icon div, then delete this note.
+
+        TALK
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3v6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        PODCAST
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3z" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11a6 6 0 0012 0M12 17v4M9 21h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        AWARD
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        ARTICLE
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3v6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13h8M8 17h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        PRESS
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><rect x="3" y="5" width="14" height="14" rx="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9h6M7 12h6M7 15h3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 8h3a1 1 0 011 1v9a2 2 0 01-2 2H6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        INTERVIEW
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M9 8h9a2 2 0 012 2v4a2 2 0 01-2 2h-2l-3 3v-3H9a2 2 0 01-2-2v-1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4h9a2 2 0 012 2v4a2 2 0 01-2 2H8l-3 3V8H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        VIDEO
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><rect x="2" y="5" width="14" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 10l6-3v10l-6-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      -->
+
+      <!-- TEMPLATE — copy this card for any new entry, set the category, and edit the fields below -->
+      <!--
+      <div class="media-card">
+        <div class="media-icon">ICON_SVG_HERE</div>
+        <div class="media-meta">
+          <span class="media-tag">CATEGORY</span>
+          <span class="media-dot"></span>
+          <span class="media-date">MONTH YEAR</span>
+        </div>
+        <h3>TITLE</h3>
+        <p>ONE OR TWO SENTENCE DESCRIPTION</p>
+        <div class="media-links">
+          <a href="#" class="link-arrow" target="_blank" rel="noopener">Link Label
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      -->
+
+      <div class="media-card">
+        <div class="media-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3v6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13h8M8 17h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+            <span class="media-tag">Article</span>
+            <span class="media-dot"></span>
+            <span class="media-date">Jun 2026</span>
+        </div>
+        <h3>Why So Many AI Initiatives Are Failing (And What It Means for Insurance)</h3>
+        <p>Argues that most AI initiatives stumble not from weak technology, but from poor deployment choices, an overemphasis on efficiency at the expense of customer experience, and insufficient human oversight, with agencies faring best when they automate routine work while keeping people in the loop for high-stakes moments.</p>
+        <div class="media-links">
+            <a href="https://www.biginy.org/news/tech-news/why-ai-initiatives-fail-insurance/" class="link-arrow" target="_blank" rel="noopener">Read on Big I New York
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+      </div>
+      
+      <div class="media-card">
+        <div class="media-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3v6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13h8M8 17h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+            <span class="media-tag">Article</span>
+            <span class="media-dot"></span>
+            <span class="media-date">Mar 2026</span>
+        </div>
+        <h3>AI in Insurance Underwriting: Benefits, Risks, and the Critical Role of Human Oversight</h3>
+        <p>Examines how AI is speeding up underwriting and improving pricing accuracy for carriers, while making the case that independent agents need a clear-eyed view of what these tools do well and where they still fall short, for the sake of both clients and their own practices.</p>
+        <div class="media-links">
+            <a href="https://www.biginy.org/news/tech-news/ai-in-insurance-underwriting/" class="link-arrow" target="_blank" rel="noopener">Read on Big I New York
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+          <span class="media-tag">Talk</span>
+          <span class="media-dot"></span>
+          <span class="media-date">Dec 2025</span>
+        </div>
+        <h3>Presenter, InVest Conference at Le Moyne College</h3>
+        <p>Invited to speak with high school students in the InVest program about AI, data, and technology careers in the insurance industry.</p>
+        <div class="media-links">
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7402763944530178048/" class="link-arrow" target="_blank" rel="noopener">Big I New York Connects with InVest Students
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+          <span class="media-tag">Talk</span>
+          <span class="media-dot"></span>
+          <span class="media-date">Nov 2023</span>
+        </div>
+        <h3>Invited Speaker, 1st Annual City of Syracuse Open Data Day</h3>
+        <p>Presented on building a Syracuse Public Art Tableau Dashboard, covering the steps in using open data to build an interactive dashboard.</p>
+        <div class="media-links">
+          <a href="https://data.syr.gov/pages/open-data-day" class="link-arrow" target="_blank" rel="noopener">Syracuse Open Data Day
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3z" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11a6 6 0 0012 0M12 17v4M9 21h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+          <span class="media-tag">Podcast</span>
+          <span class="media-dot"></span>
+          <span class="media-date">Aug 2023</span>
+        </div>
+        <h3>Guest Appearance on the CNY Conversations Podcast</h3>
+        <p>Multiple guest episodes with host Jason Klink, covering the future of data analytics, AI and ChatGPT, and data in sports.</p>
+        <div class="media-links">
+          <a href="https://podcasters.spotify.com/pod/show/jason-klink/episodes/CNY-Conversations---Episode-18-with-Nick-Johnson-e28fvp0" class="link-arrow" target="_blank" rel="noopener">Episode 18: Using Data in Sports
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://creators.spotify.com/pod/profile/jason-klink/episodes/CNY-Conversations---Episode-6-with-Nick-Johnson-e262odm" class="link-arrow" target="_blank" rel="noopener">Episode 6: ChatGPT and AI
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+          <span class="media-tag">Award</span>
+          <span class="media-dot"></span>
+          <span class="media-date">Jul 2023</span>
+        </div>
+        <h3>Top 10 Promising Predictive Analytics Solutions Provider</h3>
+        <p>Ataviz Consulting was selected for CIOReview Magazine's July 2023 list of Top 10 Promising Predictive Analytics Solutions Providers.</p>
+        <div class="media-links">
+          <a href="https://magazine.cioreview.com/magazines/July2023/Predictive_Analytics/?digitalmagazine" class="link-arrow" target="_blank" rel="noopener">CIOReview Magazine, July 2023
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9612E" stroke-width="1.6"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="media-meta">
+          <span class="media-tag">Award</span>
+          <span class="media-dot"></span>
+          <span class="media-date">Mar 2023</span>
+        </div>
+        <h3>Inaugural Winner of the Syracuse Data Challenge</h3>
+        <p>First-ever winner of the Syracuse Data Challenge, a month-long open-data competition, for a public art data visualization project.</p>
+        <div class="media-links">
+          <a href="https://data.syr.gov/pages/41a3b41603284f93980c609a5474182f" class="link-arrow" target="_blank" rel="noopener">Syracuse Public Art Analysis
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://the-atlas.com/projects/syracuse-data-challenge-open-source-data-portal" class="link-arrow" target="_blank" rel="noopener">Case Study by The Atlas
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Better decisions start with better thinking.</h2>
+    <div class="cta-actions">
+      <a href="book.html" class="btn btn-primary">Join the Book Waitlist</a>
+      <a href="speaking.html" class="btn btn-outline">Invite Nicholas to Speak</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Nicholas Johnson. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="mailto:nick@thenicholasjohnson.com">nick@thenicholasjohnson.com</a>
+      <span>|</span>
+      <a href="https://www.linkedin.com/in/ncjohnson315">LinkedIn</a>
+      <span>|</span>
+      <a href="https://www.atavizconsulting.com">ataviz</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
