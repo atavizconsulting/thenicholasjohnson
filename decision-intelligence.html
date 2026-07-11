@@ -61,7 +61,7 @@
   .link-arrow svg{ transition:transform .2s ease; }
   .link-arrow:hover svg{ transform:translateX(4px); }
 
-  a:focus-visible, button:focus-visible{
+  a:focus-visible, button:focus-visible, input:focus-visible{
     outline:2px solid var(--rust); outline-offset:3px;
   }
 
@@ -191,11 +191,21 @@
 
   /* Waitlist band */
   .waitlist-band{ background:var(--panel); padding:70px 0; }
-  .waitlist-band .wrap{ display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; }
-  .waitlist-copy{ max-width:560px; }
+  .waitlist-band .wrap{ display:flex; align-items:center; justify-content:space-between; gap:48px; flex-wrap:wrap; }
+  .waitlist-copy{ max-width:480px; }
   .waitlist-copy .eyebrow{ margin-bottom:10px; }
   .waitlist-copy h2{ font-size:clamp(24px,3.4vw,32px); margin-bottom:12px; }
   .waitlist-copy p{ font-size:15.5px; color:var(--ink-soft); }
+
+  .waitlist-form{ flex:1; min-width:320px; max-width:460px; }
+  .waitlist-form-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .waitlist-form input[type="text"],
+  .waitlist-form input[type="email"]{
+    flex:1; min-width:140px; padding:13px 14px; border-radius:4px; border:1px solid var(--line);
+    font-family:var(--body); font-size:14px; color:var(--ink); background:var(--white);
+  }
+  .waitlist-form .btn{ flex-shrink:0; }
+  .waitlist-form-fine{ font-size:12px; color:var(--ink-soft); margin-top:12px; }
 
   /* Author strip */
   .author-strip{ padding:90px 0; border-top:1px solid var(--line); }
@@ -246,6 +256,8 @@
     .author-strip-grid{ grid-template-columns:1fr; text-align:center; justify-items:center; }
     .author-strip-copy p{ margin-left:auto; margin-right:auto; }
     .waitlist-band .wrap{ flex-direction:column; text-align:center; }
+    .waitlist-form{ max-width:100%; width:100%; }
+    .waitlist-form-fine{ text-align:center; }
 
     .wrap{ padding:0 24px; }
     footer .wrap{ flex-direction:column; text-align:center; }
@@ -264,7 +276,8 @@
     .pullquote{ padding:60px 0; }
     .why-section{ padding:64px 0; }
     .waitlist-band{ padding:56px 0; }
-    .waitlist-band .btn{ width:100%; }
+    .waitlist-form-row{ flex-direction:column; }
+    .waitlist-form .btn{ width:100%; }
     .author-strip{ padding:64px 0; }
     .cta-band{ padding:56px 0; }
     .cta-actions{ flex-direction:column; align-items:stretch; }
@@ -306,7 +319,7 @@
     <p>A practical guide to the psychology, politics, and systems behind real-world decisions, and how the best leaders navigate them to turn good evidence into confident action.</p>
     <div class="book-hero-actions">
       <a href="#waitlist" class="btn btn-primary">Reserve Your Copy</a>
-      <a href="#toc" class="btn btn-outline">Preview the Chapters</a>
+      <a href="#toc" class="btn btn-outline">Preview the Book</a>
     </div>
   </div>
   <div class="book-hero-image">
@@ -393,7 +406,16 @@
       <h2>Be the first to know when Decision Intelligence launches</h2>
       <p>Join the waitlist for early access, launch-week pricing, and a first look at chapter excerpts before the release on August 31, 2026.</p>
     </div>
-    <a href="#" class="btn btn-primary">Join the Waitlist</a>
+    <!-- Replace YOUR_WAITLIST_FORM_ID below with your actual Formspree endpoint once it's set up -->
+    <form class="waitlist-form" action="https://formspree.io/f/YOUR_WAITLIST_FORM_ID" method="POST">
+      <input type="hidden" name="_subject" value="Book Waitlist Signup">
+      <div class="waitlist-form-row">
+        <input type="text" name="name" placeholder="First name" aria-label="First name">
+        <input type="email" name="email" placeholder="Enter your email" aria-label="Email" required>
+        <button type="submit" class="btn btn-primary">Join the Waitlist</button>
+      </div>
+      <p class="waitlist-form-fine">No spam. Unsubscribe anytime.</p>
+    </form>
   </div>
 </section>
 
@@ -418,7 +440,7 @@
     <h2>Better decisions start with better thinking.</h2>
     <div class="cta-actions">
       <a href="#waitlist" class="btn btn-primary">Join the Book Waitlist</a>
-      <a href="speaking.html" class="btn btn-outline">Invite Nicholas to Speak</a>
+      <a href="contact.html" class="btn btn-outline">Invite Nicholas to Speak</a>
     </div>
   </div>
 </section>
